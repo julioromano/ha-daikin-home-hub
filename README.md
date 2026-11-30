@@ -98,7 +98,9 @@ Default entity names use functional prefixes separated by ` · `:
 | **Zone · Additional** | Additional-zone setpoints, weather settings, thermostat input and limits |
 | **Zone · Main** | Main-zone setpoints, weather settings, thermostat input and limits |
 
-For example, `Zone · Main · Heating setpoint` and `Zone · Main · Weather mode` sort together. Home Assistant still separates Controls, Sensors and Diagnostics into their own cards and sorts names alphabetically within each card. IDs for newly created entities normally start with `heat_pump_` after the domain, for example `sensor.heat_pump_system_outside_temperature`. Existing entity IDs and user-assigned names are preserved when updating; custom names determine their own alphabetical position.
+For example, `Zone · Main · Heating setpoint` and `Zone · Main · Weather mode` sort together. Home Assistant still separates Controls, Sensors and Diagnostics into their own cards and sorts names alphabetically within each card. IDs for newly created entities normally start with `heat_pump_` after the domain, for example `sensor.heat_pump_system_outside_temperature`. Custom names determine their own alphabetical position.
+
+The 3-way valve binary sensor reports `on` in domestic hot water (DHW) mode and `off` in space heating mode. On upgrade, the replacement starts with fresh entity settings and is enabled by default only when **DHW tank present** is selected. Update any dashboards or automations that reference the old `sensor` entity to use the new `binary_sensor` entity ID and `on`/`off` states.
 
 ### Installation options
 
@@ -117,7 +119,7 @@ Group changes enable/disable all related sensors and controls and adjust polling
 
 The control-method choice refers to the **main zone**. The additional zone's thermostat input follows the additional-zone setting independently, allowing a different thermostat arrangement there. Selecting external control never overrides the documented thermostat-register exclusions for Micon `20002203`; it does not create unsupported inputs.
 
-**Existing entries keep their previous individual entity selections until installation options are saved.** Configure suggests choices from the existing entity registry, not from hardware discovery. Review them before saving. Once saved, groups are managed by these installation options while individual user-disabled entities remain respected.
+**If you've never saved installation options, each entity's registry setting controls whether it is enabled.** Configure suggests choices from the existing entity registry, not from hardware discovery. Review them before saving. Once saved, groups are managed by these installation options while individual user-disabled entities remain respected.
 
 Disabled groups are not polled or writable. Within an enabled group, optional entities disabled individually are not polled, except for limits required by an enabled control. A zero value does not prove a feature is installed. Commissioning and hardware limitations can still make an enabled entity unavailable.
 

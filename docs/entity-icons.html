@@ -86,11 +86,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <p class="note">Colours here are illustrative: HA cards and themes decide the actual highlighting. Unknown and unavailable use the default icon, shown dimmed here for comparison. Custom entity icons can override these mappings. Equipment filters show the union of supported profiles; installation settings and model exclusions may hide some entities.</p>
 <div class="table-wrap">
 <table aria-label="Entity icons for every state"><colgroup><col class="entity"><col class="meta"><col></colgroup><thead><tr><th scope="col">Entity</th><th scope="col">Type / icon source</th><th scope="col">State → icon</th></tr></thead><tbody id="entities">
-<tr data-key="three_way_valve" data-group="DHW" data-platform="sensor" data-models="altherma" data-changing="false" data-source="integration">
+<tr data-key="three_way_valve" data-group="DHW" data-platform="binary_sensor" data-models="altherma" data-changing="false" data-source="integration">
  <th scope="row"><span class="entity-name">DHW · 3-way valve</span><code class="entity-key">three_way_valve</code><span class="entity-tags"></span></th>
- <td class="metadata"><span class="platform">sensor</span><span class="source">Integration icon</span></td>
- <td><div class="states"><span class="state" data-state="space_heating" data-tone="neutral" title="Space heating: mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">Space heating</span><code>mdi:valve</code></span>
-<span class="state" data-state="dhw" data-tone="active" title="DHW: mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">DHW</span><code>mdi:valve</code></span>
+ <td class="metadata"><span class="platform">binary sensor</span><span class="source">Integration icon</span></td>
+ <td><div class="states"><span class="state" data-state="off" data-tone="neutral" title="Off (space heating): mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">Off (space heating)</span><code>mdi:valve</code></span>
+<span class="state" data-state="on" data-tone="active" title="On (DHW): mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">On (DHW)</span><code>mdi:valve</code></span>
 <span class="state" data-state="unknown" data-tone="muted" title="Unknown: mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">Unknown</span><code>mdi:valve</code></span>
 <span class="state" data-state="unavailable" data-tone="muted" title="Unavailable: mdi:valve"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-valve"/></svg><span class="state-label">Unavailable</span><code>mdi:valve</code></span></div></td>
 </tr>

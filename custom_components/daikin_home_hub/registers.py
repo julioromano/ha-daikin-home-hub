@@ -285,13 +285,7 @@ _ALTHERMA = [
     _binary("disinfection_running", 33, "Disinfection operation", optional=True),
     _binary("defrost", 35, "Defrost"),
     _binary("hot_start", 36, "Hot start"),
-    _sensor(
-        "three_way_valve",
-        37,
-        "3-way valve",
-        optional=True,
-        options={0: "space_heating", 1: "dhw"},
-    ),
+    _binary("three_way_valve", 37, "3-way valve", optional=True),
     _sensor(
         "actual_operation_mode",
         38,

@@ -324,13 +324,12 @@ async def test_each_input_address_changes_only_its_documented_value(unit, offset
     device = HomeHub(unit, "altherma_3_m_e")
     before = await device.async_update(device.optional_fields)
     if isinstance(value, bool):
+        assert before.values[key] is value
         new_word, expected = 1 - word, not value
     elif key == "unit_abnormality_code":
         new_word, expected = 0x4131, "A1"
     elif key == "unit_abnormality":
         new_word, expected = 2, 2
-    elif key == "three_way_valve":
-        new_word, expected = 0, 0
     elif key == "actual_operation_mode":
         new_word, expected = 2, 2
     else:
@@ -340,6 +339,8 @@ async def test_each_input_address_changes_only_its_documented_value(unit, offset
     after = await device.async_update(device.optional_fields)
     if isinstance(expected, float):
         assert after.values[key] == pytest.approx(expected)
+    elif isinstance(expected, bool):
+        assert after.values[key] is expected
     else:
         assert after.values[key] == expected
     assert {

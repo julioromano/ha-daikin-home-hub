@@ -40,7 +40,7 @@ INPUT = {
     33: ("disinfection_running", 0, False),
     35: ("defrost", 0, False),
     36: ("hot_start", 0, False),
-    37: ("three_way_valve", 1, 1),
+    37: ("three_way_valve", 1, True),
     38: ("actual_operation_mode", 1, 1),
     40: ("leaving_water_phe_temperature", 3525, 35.25),
     41: ("leaving_water_buh_temperature", 3575, 35.75),
