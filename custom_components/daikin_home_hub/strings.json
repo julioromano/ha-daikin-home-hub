@@ -115,13 +115,6 @@
       "unit_abnormality_subcode": {
         "name": "Faults · Subcode"
       },
-      "three_way_valve": {
-        "name": "DHW · 3-way valve",
-        "state": {
-          "space_heating": "Space heating",
-          "dhw": "Dhw"
-        }
-      },
       "actual_operation_mode": {
         "name": "System · Actual mode",
         "state": {
@@ -217,6 +210,9 @@
       },
       "hot_start": {
         "name": "System · Hot start active"
+      },
+      "three_way_valve": {
+        "name": "DHW · 3-way valve"
       },
       "dhw_normal_operation": {
         "name": "DHW · Normal operation"

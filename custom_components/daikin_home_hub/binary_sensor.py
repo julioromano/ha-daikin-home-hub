@@ -25,7 +25,9 @@ async def async_setup_entry(
             BinarySensorEntityDescription(
                 key=key,
                 translation_key=key,
-                device_class=BinarySensorDeviceClass.RUNNING,
+                device_class=None
+                if key == "three_way_valve"
+                else BinarySensorDeviceClass.RUNNING,
                 entity_registry_enabled_default=not register.optional,
             ),
         )

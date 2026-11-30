@@ -37,6 +37,9 @@
           "on": "mdi:thermometer-chevron-up"
         }
       },
+      "three_way_valve": {
+        "default": "mdi:valve"
+      },
       "dhw_normal_operation": {
         "default": "mdi:water-boiler",
         "state": {
@@ -64,9 +67,6 @@
       },
       "unit_abnormality_subcode": {
         "default": "mdi:alert-circle-outline"
-      },
-      "three_way_valve": {
-        "default": "mdi:valve"
       },
       "actual_operation_mode": {
         "default": "mdi:thermostat",

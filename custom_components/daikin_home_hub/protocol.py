@@ -71,7 +71,7 @@ class AlthermaInputs(Component):
     disinfection_running = boolean(32, nan=_NAN)
     defrost = boolean(34, nan=_NAN)
     hot_start = boolean(35, nan=_NAN)
-    three_way_valve = integer(36, nan=_NAN)
+    three_way_valve = boolean(36, nan=_NAN)
     actual_operation_mode = integer(37, nan=_NAN)
     leaving_water_phe_temperature = gauge(39, 0.01, nan=_NAN)
     leaving_water_buh_temperature = gauge(40, 0.01, nan=_NAN)

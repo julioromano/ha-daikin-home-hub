@@ -33,19 +33,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: HomeHubConfigEntry) -> b
     prefix = f"{entry.entry_id}_"
     registry = er.async_get(hass)
     for entity in er.async_entries_for_config_entry(registry, entry.entry_id):
-        if (
-            entity.platform == DOMAIN
-            and entity.unique_id.startswith(prefix)
-            and entity.unique_id.removeprefix(prefix)
-            not in coordinator.device.registers
+        if entity.platform != DOMAIN or not entity.unique_id.startswith(prefix):
+            continue
+        key = entity.unique_id.removeprefix(prefix)
+        if key not in coordinator.device.registers or (
+            key == "three_way_valve" and entity.domain == "sensor"
         ):
             registry.async_remove(entity.entity_id)
-        elif (
-            entity.platform == DOMAIN
-            and entity.unique_id.startswith(prefix)
-            and coordinator.installation is not None
-        ):
-            key = entity.unique_id.removeprefix(prefix)
+        elif coordinator.installation is not None:
             if (
                 key not in coordinator.device.active_fields
                 and entity.disabled_by is None
